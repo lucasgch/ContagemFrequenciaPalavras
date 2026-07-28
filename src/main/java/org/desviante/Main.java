@@ -7,6 +7,10 @@ import java.util.Map;
 
 public class Main {
     public static void main(String[] args) {
+
+        // Pega o tempo inicial
+        long startTime = System.nanoTime();
+
         TextAnalyzer analyzer = new TextAnalyzer();
 
         List<String> words = Arrays.asList(
@@ -21,6 +25,15 @@ public class Main {
         for (Map.Entry entry : wordFrequency.entrySet()) {
             System.out.println(entry.getKey() + ": " + entry.getValue() + " occurrences");
         }
+
+        // Pega o tempo final
+        long endTime = System.nanoTime();
+
+        // Calcula a duração
+        long durationInNanos = endTime - startTime;
+        double durationInMillis = durationInNanos / 1_000_000.0;
+
+        System.out.println("Text analyzer took: " + durationInMillis + " ms");
     }
 }
 
